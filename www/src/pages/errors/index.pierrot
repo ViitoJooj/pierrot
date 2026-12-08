@@ -1,0 +1,17 @@
+<script>
+    import "./styles.css";
+    import { Logo } from "../../components/logo.pierrot";
+
+    set.Title("Page not found - Pierrot");
+</script>
+
+<main class="lost">
+    <Logo />
+    <p class="lost-code">404</p>
+    <h1>This route does not compile</h1>
+    <p>The page you are looking for does not exist, or has not been written yet.</p>
+    <p class="lost-actions">
+        <a class="btn btn-main" href="/">Back home</a>
+        <a class="btn" href="/docs">Read the docs</a>
+    </p>
+</main>

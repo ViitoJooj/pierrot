@@ -1,0 +1,31 @@
+<script>
+    import "./styles.css";
+    import { Home } from "./pages/home/index.pierrot";
+    import { Errors } from "./pages/errors/index.pierrot";
+    import { Header } from "./components/header.pierrot";
+    import { Footer } from "./components/footer.pierrot";
+
+    set.Title("Pierrot");
+    set.Description("Pierrot compiles .pierrot files into plain HTML, CSS and only the JavaScript each page needs.");
+    set.Charset("UTF-8");
+    set.Icon("./assets/logo.svg");
+    set.Robots("./assets/robots.txt");
+    set.Llms("./assets/llms.txt");
+    set.Default(Home);
+    set.Fallback(Errors);
+
+    // one listener for every "copy" button, including the ones in generated pages
+    document.addEventListener("click", (event) => {
+        const button = (event.target as HTMLElement).closest("[data-copy]");
+        const code = button?.closest("figure")?.querySelector("code");
+        if (!button || !code) return;
+        navigator.clipboard.writeText(code.textContent ?? "").then(() => {
+            button.textContent = "Copied";
+            setTimeout(() => { button.textContent = "Copy"; }, 1500);
+        });
+    });
+</script>
+
+<Header />
+<Page />
+<Footer />
